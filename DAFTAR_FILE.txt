@@ -1,0 +1,147 @@
+================================================================================
+                    DAFTAR LENGKAP FILE SISTEM PRESENSI
+================================================================================
+
+📂 /home/teo/Documents/pkm/
+│
+├── 📘 DOKUMENTASI (Mulai dari sini!)
+│   ├── ⭐ MULAI_DISINI.txt           → START HERE untuk pemula!
+│   ├── 📖 README.md                  → Overview singkat
+│   ├── 📋 PANDUAN_LENGKAP.md         → Tutorial lengkap step-by-step
+│   ├── 📝 RINGKASAN.txt              → Command cepat sehari-hari
+│   ├── 📑 INDEX.md                   → Navigasi ke semua file
+│   ├── 🔧 INSTALL.md                 → Panduan instalasi
+│   ├── 🎬 VIDEO_GUIDE.md             → Panduan video processing
+│   └── �� DAFTAR_FILE.txt            → File ini
+│
+├── 🛠️ SETUP (Jalankan sekali di awal)
+│   ├── 00_setup_venv.sh              → Setup Python virtual environment
+│   └── 01_setup_directories.py       → Buat struktur folder data/
+│
+├── ⭐ PROGRAM UTAMA (Yang sering dipakai)
+│   ├── 07_main_system.py             → Live camera presensi
+│   ├── 07_main_system_video.py       → Proses video rekaman 🌟 UTAMA
+│   ├── 08_retrain_model.py           → Training model (tambah wajah)
+│   └── 09_batch_process_videos.py   → Proses banyak video
+│
+├── 🧩 MODUL SISTEM (Jangan dihapus!)
+│   ├── config.py                     → Konfigurasi threshold & parameter
+│   ├── face_detector_yolo.py         → Deteksi wajah dengan YOLO
+│   ├── face_encoder_arcface.py       → Encoding wajah dengan ArcFace
+│   ├── face_recognizer_arcface.py    → Pengenalan wajah
+│   ├── attendance_manager.py         → Manajemen CSV presensi
+│   └── unknown_face_collector.py     → Auto-capture wajah baru
+│
+├── 🧪 TEST/DEBUG (Opsional)
+│   ├── 02_face_detector_yolo.py      → Test deteksi wajah
+│   ├── 03_face_encoder_arcface.py    → Test encoding
+│   ├── 04_face_recognizer_arcface.py → Test recognition
+│   ├── 05_attendance_manager.py      → Test attendance manager
+│   └── 06_unknown_face_collector.py  → Test unknown collector
+│
+├── 📁 DATA & OUTPUT
+│   └── data/
+│       ├── yolov8n-face.pt           → Model YOLO (auto-download)
+│       ├── face_encodings.pkl        → Model wajah terlatih
+│       ├── attendance.csv            → Hasil presensi 📊
+│       ├── faces/                    → Dataset wajah yang sudah diberi nama
+│       │   └── [nama_orang]/
+│       │       ├── face_000.jpg
+│       │       ├── face_001.jpg
+│       │       └── ...
+│       └── unknown/                  → Wajah belum dikenal (auto-capture)
+│           └── unknown_[id]_[timestamp]/
+│               ├── face_000.jpg
+│               └── ...
+│
+├── 🐍 PYTHON ENVIRONMENT
+│   ├── venv/                         → Virtual environment
+│   ├── requirements.txt              → Daftar dependencies
+│   └── __pycache__/                  → Python cache (ignore)
+│
+└── 📹 CONTOH VIDEO (Untuk testing)
+    ├── baru.mp4                      → Sample video input
+    ├── hasil_presensi.mp4            → Sample video output
+    └── yolov8n.pt                    → YOLO model cadangan
+
+================================================================================
+📖 CARA BACA FILE:
+
+1. PERTAMA KALI SETUP:
+   Baca: MULAI_DISINI.txt → PANDUAN_LENGKAP.md → INSTALL.md
+
+2. PENGGUNAAN SEHARI-HARI:
+   Baca: RINGKASAN.txt (command cepat)
+
+3. TROUBLESHOOTING:
+   Baca: PANDUAN_LENGKAP.md (bagian Troubleshooting)
+
+4. PROSES VIDEO:
+   Baca: VIDEO_GUIDE.md
+
+5. NAVIGASI FILE:
+   Baca: INDEX.md (daftar semua file dengan penjelasan)
+
+================================================================================
+⚙️ FILE KONFIGURASI PENTING:
+
+config.py
+  ├── YOLO_CONFIDENCE = 0.5              ← Threshold deteksi (0.3-0.7)
+  ├── FACE_RECOGNITION_THRESHOLD = 0.45  ← Threshold pengenalan (0.35-0.6)
+  ├── FRAMES_TO_CAPTURE = 15             ← Jumlah foto per orang
+  └── ATTENDANCE_COOLDOWN = 3600         ← Cooldown presensi (detik)
+
+📝 Edit config.py untuk tuning sensitivity!
+
+================================================================================
+📊 OUTPUT FILES:
+
+data/attendance.csv
+  ├── Format: Nama, Waktu, Tanggal, Jam
+  └── Bisa dibuka dengan Excel/LibreOffice
+
+data/face_encodings.pkl
+  ├── Binary file (jangan diedit manual)
+  └── Berisi: embeddings wajah + nama-nama
+
+Video output (*.mp4)
+  ├── Video dengan bounding box
+  ├── Label nama di atas wajah
+  └── FPS counter
+
+================================================================================
+🗑️ FILE YANG SUDAH DIHAPUS:
+
+File duplikat/tidak terpakai yang sudah dibersihkan:
+  ❌ 02_face_detector.py
+  ❌ 03_face_encoder.py  
+  ❌ 04_face_recognizer.py
+  ❌ 07_main_system_yolo.py
+  ❌ test_capture.py
+  ❌ test_detection_only.py
+  ❌ output*.mp4 (file temporary)
+  ❌ README_OLD.md
+
+Folder ini sudah bersih dan terorganisir! ✨
+
+================================================================================
+💡 TIPS:
+
+1. Jangan hapus file di folder venv/ dan data/
+2. Backup data/face_encodings.pkl secara berkala
+3. Review data/unknown/ setiap minggu
+4. Export data/attendance.csv untuk laporan
+5. Bookmark RINGKASAN.txt untuk command cepat
+
+================================================================================
+📞 BANTUAN:
+
+Bingung? Baca file dalam urutan ini:
+  1. MULAI_DISINI.txt
+  2. README.md
+  3. PANDUAN_LENGKAP.md
+
+Ada error? Cek:
+  PANDUAN_LENGKAP.md → Bagian "Troubleshooting"
+
+================================================================================

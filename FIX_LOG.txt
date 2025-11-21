@@ -1,0 +1,22 @@
+
+
+🔧 CATATAN: Masalah wajah tidak dikenali sudah diperbaiki!
+=========================================================
+
+Issue: Wajah tidak dikenali padahal sudah di-train
+Status: ✅ DIPERBAIKI
+
+Perubahan yang dilakukan:
+1. ✅ Fix threshold logic di face_recognizer_arcface.py
+2. ✅ Fix embedding dimensi (flatten to 1D)
+3. ✅ Update threshold ke 0.45 (dari 0.35)
+
+Jika masih tidak dikenali, turunkan threshold:
+1. Edit config.py
+2. Set: FACE_RECOGNITION_THRESHOLD = 0.35 (atau 0.40)
+3. Jalankan: python 08_retrain_model.py
+
+Model sudah di-retrain dengan 1590 embeddings dari 106 orang.
+Silakan test ulang!
+
+

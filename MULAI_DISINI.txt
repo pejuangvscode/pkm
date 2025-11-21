@@ -1,0 +1,83 @@
+================================================================================
+                 🎯 MULAI DISINI - FIRST TIME USER 🎯
+================================================================================
+
+Halo! Selamat datang di Sistem Presensi Otomatis GKI Karawaci.
+
+Jika ini pertama kali Anda membuka folder ini, ikuti langkah berikut:
+
+================================================================================
+LANGKAH 1: BACA DOKUMENTASI
+================================================================================
+
+1. Buka file: README.md
+   → Untuk overview singkat sistem
+
+2. Buka file: PANDUAN_LENGKAP.md  
+   → Tutorial lengkap step-by-step ⭐ PENTING!
+
+3. Bookmark file: RINGKASAN.txt
+   → Untuk command cepat sehari-hari
+
+================================================================================
+LANGKAH 2: SETUP SISTEM (SEKALI SAJA)
+================================================================================
+
+Buka terminal dan jalankan:
+
+$ cd /home/teo/Documents/pkm
+$ bash 00_setup_venv.sh
+$ source venv/bin/activate
+$ python 01_setup_directories.py
+
+Selesai! Sistem siap dipakai.
+
+================================================================================
+LANGKAH 3: PROSES VIDEO PERTAMA
+================================================================================
+
+$ source venv/bin/activate
+$ python 07_main_system_video.py video_ibadah.mp4 -o hasil.mp4
+
+(Ganti "video_ibadah.mp4" dengan nama file video Anda)
+
+================================================================================
+LANGKAH 4: TRAINING (KENALI WAJAH)
+================================================================================
+
+$ python 08_retrain_model.py
+
+Ikuti instruksi di layar untuk memberi nama setiap orang.
+
+================================================================================
+LANGKAH 5: CEK HASIL
+================================================================================
+
+$ cat data/attendance.csv
+
+Atau buka file data/attendance.csv dengan Excel/LibreOffice Calc
+
+================================================================================
+SETELAH SETUP:
+================================================================================
+
+Setiap minggu, cukup jalankan:
+
+$ source venv/bin/activate
+$ python 07_main_system_video.py rekaman_baru.mp4 -o output_baru.mp4
+$ cat data/attendance.csv
+
+Lihat file RINGKASAN.txt untuk command cepat lainnya!
+
+================================================================================
+BANTUAN:
+================================================================================
+
+- Bingung?          → Baca PANDUAN_LENGKAP.md
+- Ada error?        → Baca PANDUAN_LENGKAP.md bagian Troubleshooting
+- Mau command cepat → Buka RINGKASAN.txt
+- Lihat semua file  → Buka INDEX.md
+
+================================================================================
+                              SELAMAT MENGGUNAKAN! 🎉
+================================================================================

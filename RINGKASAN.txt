@@ -1,0 +1,89 @@
+================================================================================
+  SISTEM PRESENSI OTOMATIS GKI KARAWACI - RINGKASAN CEPAT
+================================================================================
+
+📌 CARA PAKAI (PALING SERING):
+
+1. PROSES VIDEO REKAMAN IBADAH:
+   $ source venv/bin/activate
+   $ python 07_main_system_video.py rekaman_ibadah.mp4 -o hasil.mp4
+   
+2. CEK HASIL PRESENSI:
+   $ cat data/attendance.csv
+   (atau buka dengan Excel)
+
+3. TRAINING WAJAH BARU (jika ada wajah unknown):
+   $ python 08_retrain_model.py
+   (ikuti instruksi di layar untuk beri nama)
+
+================================================================================
+📁 FILE PENTING:
+
+PROGRAM UTAMA:
+  07_main_system.py          → Live camera presensi
+  07_main_system_video.py    → Proses video rekaman ⭐ PALING SERING DIPAKAI
+  08_retrain_model.py        → Training model (tambah wajah baru)
+  09_batch_process_videos.py → Proses banyak video sekaligus
+
+OUTPUT:
+  data/attendance.csv        → Hasil presensi (bisa dibuka Excel)
+  data/face_encodings.pkl    → Model wajah terlatih
+  data/unknown/              → Wajah baru yang ter-capture otomatis
+  data/faces/                → Dataset wajah yang sudah diberi nama
+
+KONFIGURASI:
+  config.py                  → Atur threshold dan parameter
+
+DOKUMENTASI:
+  README.md                  → Overview singkat
+  PANDUAN_LENGKAP.md         → Panduan lengkap step-by-step ⭐ BACA INI
+  INSTALL.md                 → Panduan instalasi
+  VIDEO_GUIDE.md             → Panduan video processing
+
+================================================================================
+⚙️ KONFIGURASI CEPAT (edit config.py):
+
+FACE_RECOGNITION_THRESHOLD = 0.45  ← Turunkan jika wajah tidak dikenali (coba 0.35)
+YOLO_CONFIDENCE = 0.5              ← Turunkan jika wajah tidak terdeteksi (coba 0.4)
+FRAMES_TO_CAPTURE = 15             ← Jumlah foto training per orang
+
+================================================================================
+🐛 TROUBLESHOOTING CEPAT:
+
+MASALAH: Wajah tidak dikenali padahal sudah di-train
+SOLUSI:  Edit config.py → set FACE_RECOGNITION_THRESHOLD = 0.35
+         Lalu: python 08_retrain_model.py
+
+MASALAH: Wajah tidak terdeteksi sama sekali  
+SOLUSI:  Edit config.py → set YOLO_CONFIDENCE = 0.4
+         Pastikan video tidak terlalu gelap
+
+MASALAH: Error "No module named..."
+SOLUSI:  source venv/bin/activate
+         pip install -r requirements.txt
+
+MASALAH: Orang yang sama masuk ke folder berbeda
+SOLUSI:  Sudah ada auto-tracking, seharusnya tidak terjadi lagi
+
+================================================================================
+📊 WORKFLOW MINGGUAN (Contoh):
+
+MINGGU 1 (Setup awal):
+  1. bash 00_setup_venv.sh
+  2. source venv/bin/activate  
+  3. python 01_setup_directories.py
+  4. python 07_main_system_video.py ibadah_minggu1.mp4 -o hasil1.mp4
+  5. python 08_retrain_model.py (beri nama semua wajah)
+  
+MINGGU 2 dst (Rutin):
+  1. source venv/bin/activate
+  2. python 07_main_system_video.py ibadah_minggu2.mp4 -o hasil2.mp4
+  3. cat data/attendance.csv  (cek hasil)
+  4. Jika ada wajah baru: python 08_retrain_model.py
+
+================================================================================
+📞 BANTUAN:
+
+Baca file PANDUAN_LENGKAP.md untuk tutorial lengkap step-by-step!
+
+================================================================================
