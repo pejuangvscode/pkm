@@ -1,6 +1,6 @@
 """
 Attendance Manager
-Modul untuk mengelola data presensi (CSV + Supabase)
+Modul untuk mengelola data presensi (CSV + Database Akademik)
 """
 
 import csv
@@ -8,33 +8,33 @@ import os
 from datetime import datetime, timedelta
 import config
 
-# Import Supabase manager (optional, jika tidak ada akan skip)
+# Import Academic DB manager (optional, jika tidak ada akan skip)
 try:
-    from supabase_manager import SupabaseManager
-    SUPABASE_ENABLED = True
+    from academic_db_manager import AcademicDBManager
+    DATABASE_ENABLED = True
 except ImportError:
-    SUPABASE_ENABLED = False
-    print("⚠ Supabase manager tidak tersedia, hanya gunakan CSV")
+    DATABASE_ENABLED = False
+    print("⚠ Academic DB manager tidak tersedia, hanya gunakan CSV")
 
 class AttendanceManager:
     """Class untuk mengelola presensi"""
     
-    def __init__(self, use_supabase=True):
+    def __init__(self, use_database=True):
         self.attendance_file = config.ATTENDANCE_FILE
         self.cooldown = config.ATTENDANCE_COOLDOWN
         self.last_attendance = {}  # {name: timestamp}
         self._initialize_file()
         
-        # Initialize Supabase
-        self.supabase = None
-        if use_supabase and SUPABASE_ENABLED:
+        # Initialize Academic Database
+        self.db = None
+        if use_database and DATABASE_ENABLED:
             try:
-                self.supabase = SupabaseManager()
-                print("✓ Supabase integration enabled")
+                self.db = AcademicDBManager()
+                print("✓ Academic Database integration enabled")
             except Exception as e:
-                print(f"⚠ Supabase initialization failed: {e}")
+                print(f"⚠ Database initialization failed: {e}")
                 print("  Akan gunakan CSV saja")
-                self.supabase = None
+                self.db = None
     
     def _initialize_file(self):
         """Inisialisasi file CSV jika belum ada"""
@@ -75,16 +75,16 @@ class AttendanceManager:
         self.last_attendance[name] = now
         print(f"✓ Presensi tercatat (CSV): {name} pada {time_str}")
         
-        # Simpan ke Supabase jika tersedia
-        if self.supabase:
+        # Simpan ke Database jika tersedia
+        if self.db:
             try:
-                success = self.supabase.save_kehadiran(name, waktu_presensi=now)
+                success = self.db.save_attendance(name)
                 if success:
-                    print(f"✓ Presensi tersimpan ke Supabase: {name}")
+                    print(f"✓ Presensi tersimpan ke Database: {name}")
                 else:
-                    print(f"⚠ Gagal simpan ke Supabase (tetap tersimpan di CSV)")
+                    print(f"⚠ Gagal simpan ke Database (tetap tersimpan di CSV)")
             except Exception as e:
-                print(f"⚠ Error Supabase: {e} (tetap tersimpan di CSV)")
+                print(f"⚠ Error Database: {e} (tetap tersimpan di CSV)")
         
         return True
     
